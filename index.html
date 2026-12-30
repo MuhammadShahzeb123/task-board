@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Task board — Shahzeb</title>
+  <meta name="description" content="A Trello-style board for Shahzeb's tasks, seeded from the Aleks chat (Dec 29–30, 2026).">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232c4fd6'/%3E%3Crect x='7' y='8' width='4.5' height='11' rx='1.2' fill='%23fff'/%3E%3Crect x='13.75' y='8' width='4.5' height='7' rx='1.2' fill='%23fff' opacity='.78'/%3E%3Crect x='20.5' y='8' width='4.5' height='15' rx='1.2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("taskboard-ui-v1");
+        var theme = saved ? JSON.parse(saved).theme : null;
+        if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to board</a>
+
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="4" width="4.6" height="11" rx="1.2"/>
+            <rect x="9.7" y="4" width="4.6" height="7.5" rx="1.2" opacity=".78"/>
+            <rect x="16.4" y="4" width="4.6" height="15" rx="1.2" opacity=".55"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Task board</h1>
+          <p id="brandSubtitle">From the Aleks chat, Dec 29–30</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="save-status" id="saveStatus" role="status" aria-live="polite" title="Changes are stored in this browser only">Saved in this browser</span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-secondary" id="boardMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="boardMenu" aria-label="Board options" title="Board options">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.8v4.4M10 14.8v4.4"/>
+          </svg>
+          <span class="btn-label-sm">Board options</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="addCardBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Add card
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="tool-field search-field" for="searchInput">
+        <span class="tool-label">Search cards</span>
+        <span class="input-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="m16 16 4.2 4.2"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Title, note or step" autocomplete="off" spellcheck="false">
+          <kbd title="Press / to focus search">/</kbd>
+        </span>
+      </label>
+
+      <div class="tool-group filter-group">
+        <span class="tool-label" id="filterLabel">Project</span>
+        <div class="chips" id="projectChips" role="group" aria-labelledby="filterLabel"></div>
+      </div>
+
+      <div class="toolbar-right">
+        <span class="tool-count" id="visibleCount" aria-live="polite"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearFiltersBtn" hidden>Clear filters</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-label="Task board" tabindex="-1"></main>
+
+  <noscript>
+    <p class="noscript-note">This board needs JavaScript enabled to show and edit cards.</p>
+  </noscript>
+
+  <!-- Card editor -->
+  <dialog id="cardDialog" aria-labelledby="cardDialogTitle">
+    <form class="modal" id="cardForm" novalidate>
+      <header class="modal-head">
+        <h2 id="cardDialogTitle">Edit card</h2>
+        <button type="button" class="icon-btn" id="cardDialogClose" aria-label="Close card editor">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="fieldTitle">Title</label>
+          <input type="text" id="fieldTitle" name="title" maxlength="160" autocomplete="off" aria-describedby="titleError">
+          <p class="field-error" id="titleError" hidden>Add a title before saving.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fieldList">List</label>
+            <div class="select-wrap">
+              <select id="fieldList" name="list"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fieldProject">Project</label>
+            <div class="select-wrap">
+              <select id="fieldProject" name="project"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fieldPriority">Priority</label>
+            <div class="select-wrap">
+              <select id="fieldPriority" name="priority"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fieldNotes">Notes</label>
+          <textarea id="fieldNotes" name="notes" rows="5" placeholder="Context, links, next steps"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="checklist-head">
+            <span class="field-label" id="checklistLabel">Checklist</span>
+            <span class="checklist-count" id="checklistCount"></span>
+          </div>
+          <div class="checklist-box" id="checklistRows" role="group" aria-labelledby="checklistLabel"></div>
+          <div class="add-step-row">
+            <label class="sr-only" for="addStepInput">New checklist step</label>
+            <input type="text" id="addStepInput" maxlength="200" placeholder="Add a step" autocomplete="off">
+            <button type="button" class="btn btn-secondary btn-sm" id="addStepBtn">Add step</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-danger-ghost" id="deleteCardBtn" hidden>Delete card</button>
+        <span class="foot-spacer"></span>
+        <button type="button" class="btn btn-secondary" id="cancelCardBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveCardBtn">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Card quick menu -->
+  <div class="menu" id="cardMenu" role="menu" aria-label="Card actions" hidden></div>
+
+  <!-- Board options menu -->
+  <div class="menu" id="boardMenu" role="menu" aria-label="Board options" hidden>
+    <button type="button" class="menu-item" role="menuitem" data-board-action="export">Export board as JSON</button>
+    <button type="button" class="menu-item" role="menuitem" data-board-action="import">Import board from JSON</button>
+    <div class="menu-sep" role="separator"></div>
+    <button type="button" class="menu-item menu-item-danger" role="menuitem" data-board-action="reset">Reset to extracted tasks</button>
+    <p class="menu-note" id="menuNote"></p>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
