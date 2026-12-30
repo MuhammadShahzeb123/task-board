@@ -6,10 +6,10 @@ A Trello-style kanban board for Shahzeb's tasks, seeded from the Aleks Discord c
 
 ## What is on the board
 
-19 cards across five lists:
+20 cards across five lists:
 
 - **Backlog (1):** window tiling in NexusKeep
-- **To Do (4):** pricing and packaging brainstorm, Plan & License settings split and menu cleanup, paid promotion research beyond TrustMRR, TrustMRR push-traffic deep dive
+- **To Do (5):** pricing and packaging brainstorm, Plan & License settings split and menu cleanup, paid promotion research beyond TrustMRR, TrustMRR push-traffic deep dive, log work hours in LogWork
 - **In Progress (1):** Stripe and license keys for the NexusKeep distribution build
 - **Waiting on Aleks (3):** VARI8 PR #2 review and merge, NexusKeep `shahzeb` branch review plus default theme and merge, Ephemeral Chat `/alt/` final sign-off
 - **Done (10):** work completed Dec 29–30, including the VARI8 UI redo and settings, Ephemeral Chat, MaltaKing report, NexusKeep Liquid Glass redesign, compression UX, theme research, RustDesk setup and the Mac sleep timeout fix

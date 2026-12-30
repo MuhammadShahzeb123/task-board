@@ -105,6 +105,18 @@ window.BOARD_SEED = {
         { text: "Write a shortlist with reasoning for Aleks", done: false }
       ]
     },
+    {
+      id: "log-work-time",
+      listId: "todo",
+      order: 4,
+      project: "ops",
+      priority: "low",
+      title: "Log work hours in LogWork",
+      notes: "Aleks sent a screenshot on Dec 29 at 18:19 and said: “why… you should track any work.” Your LogWork time tracker is already open in the browser.\n\nBackfill the Dec 29–30 sessions so the hours are on record.",
+      checklist: [
+        { text: "Log the Dec 29–30 work sessions in LogWork", done: false }
+      ]
+    },
 
     /* ---------------- In Progress ---------------- */
     {
