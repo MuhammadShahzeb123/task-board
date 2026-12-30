@@ -1,0 +1,11 @@
+name: runner test
+on:
+  push:
+    paths:
+      - '.github/workflows/runner-test.yml'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo "runner ok"
